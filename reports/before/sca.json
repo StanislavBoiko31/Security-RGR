@@ -1,0 +1,166 @@
+{
+ "manifests": [
+  {
+   "file": "vulnerabilities/api/composer.json",
+   "require": {
+    "zircote/swagger-php": "^4.10"
+   },
+   "lockfile": true
+  }
+ ],
+ "findings": [
+  {
+   "id": "SCA-LOCK",
+   "component": "psr/log 3.0.2 (vulnerabilities/api/composer.json)",
+   "severity": "NONE",
+   "advisories": [],
+   "issue": "бюлетенів для зафіксованої версії: 0"
+  },
+  {
+   "id": "SCA-LOCK",
+   "component": "symfony/deprecation-contracts v3.8.1 (vulnerabilities/api/composer.json)",
+   "severity": "NONE",
+   "advisories": [],
+   "issue": "бюлетенів для зафіксованої версії: 0"
+  },
+  {
+   "id": "SCA-LOCK",
+   "component": "symfony/finder v7.2.2 (vulnerabilities/api/composer.json)",
+   "severity": "NONE",
+   "advisories": [],
+   "issue": "бюлетенів для зафіксованої версії: 0"
+  },
+  {
+   "id": "SCA-LOCK",
+   "component": "symfony/polyfill-ctype v1.37.0 (vulnerabilities/api/composer.json)",
+   "severity": "NONE",
+   "advisories": [],
+   "issue": "бюлетенів для зафіксованої версії: 0"
+  },
+  {
+   "id": "SCA-LOCK",
+   "component": "symfony/yaml v8.1.11 (vulnerabilities/api/composer.json)",
+   "severity": "NONE",
+   "advisories": [],
+   "issue": "бюлетенів для зафіксованої версії: 0"
+  },
+  {
+   "id": "SCA-LOCK",
+   "component": "zircote/swagger-php 4.11.1 (vulnerabilities/api/composer.json)",
+   "severity": "NONE",
+   "advisories": [],
+   "issue": "бюлетенів для зафіксованої версії: 0"
+  },
+  {
+   "id": "SCA-02",
+   "component": "docker.io/library/php:8-apache",
+   "severity": "LOW",
+   "cwe": "CWE-1104",
+   "issue": "образ за рухомою міткою без дайджесту — склад змінюється без зміни коду"
+  },
+  {
+   "id": "SCA-02",
+   "component": "composer:latest",
+   "severity": "LOW",
+   "cwe": "CWE-1104",
+   "issue": "образ за рухомою міткою без дайджесту — склад змінюється без зміни коду"
+  },
+  {
+   "id": "SCA-04",
+   "component": "actions/checkout@v6.0.2 (codeql-analysis.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "github/codeql-action/init@v4.33.0 (codeql-analysis.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "github/codeql-action/autobuild@v4.33.0 (codeql-analysis.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "github/codeql-action/analyze@v4.33.0 (codeql-analysis.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "actions/checkout@v6.0.2 (docker-image.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "docker/setup-qemu-action@v3 (docker-image.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "docker/setup-buildx-action@v3 (docker-image.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "docker/login-action@v3 (docker-image.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "actions/checkout@v6.0.2 (pytest.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "actions/checkout@v6.0.2 (shiftleft-analysis.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "ShiftLeftSecurity/scan-action@v1.3.0 (shiftleft-analysis.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "github/codeql-action/upload-sarif@v4.33.0 (shiftleft-analysis.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-04",
+   "component": "actions/checkout@v6.0.2 (vulnerable.yml)",
+   "severity": "LOW",
+   "cwe": "CWE-829",
+   "issue": "дія CI за рухомою міткою, а не за повним хешем коміту"
+  },
+  {
+   "id": "SCA-03",
+   "component": "external/recaptcha",
+   "severity": "INFO",
+   "issue": "вбудована стороння бібліотека без маніфесту й версії — не видима для SCA-інструментів"
+  }
+ ]
+}

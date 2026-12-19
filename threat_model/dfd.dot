@@ -1,0 +1,29 @@
+digraph DFD {
+  rankdir=LR; fontname="DejaVu Sans"; fontsize=16; nodesep=0.45; ranksep=0.95;
+  node [fontname="DejaVu Sans", fontsize=15]; edge [fontname="DejaVu Sans", fontsize=12];
+  E1 [label="E1\nБраузер\nкористувача", shape=box, style=filled, fillcolor="#eeeeee"];
+  E2 [label="E2\nСторонній сайт\nпорушника", shape=box, style=filled, fillcolor="#eeeeee"];
+  subgraph cluster_tb1 { label="TB1: вебсервер PHP (127.0.0.1:8080)"; style=dashed; color="#c00000";
+    P1 [label="P1\nАвтентифікація\nта сесії", shape=circle, width=1.7, fontsize=14];
+    P2 [label="P2\nМодулі SQLi,\nSQLi Blind, XSS", shape=circle, width=1.7, fontsize=14];
+    P3 [label="P3\nМодуль\nCommand Inj.", shape=circle, width=1.7, fontsize=14]; }
+  subgraph cluster_tb2 { label="TB2: сховища даних"; style=dashed; color="#c00000";
+    D1 [label="D1\nMariaDB: users, guestbook", shape=box, style=filled, fillcolor="#f5f5f5"];
+    D2 [label="D2\nФайли сесій PHP", shape=box, style=filled, fillcolor="#f5f5f5"];
+    D3 [label="D3\nconfig.inc.php", shape=box, style=filled, fillcolor="#f5f5f5"]; }
+  subgraph cluster_tb3 { label="TB3: операційна система"; style=dashed; color="#c00000";
+    SH [label="Оболонка\n/bin/sh", shape=box, style=rounded]; }
+  E1 -> P1 [label="1: логін, пароль,\ncookie PHPSESSID, security"];
+  P1 -> D1 [label="2: SQL перевірки\nоблікових даних"];
+  P1 -> D2 [label="3: стан сесії", dir=both];
+  D3 -> P1 [label="4: облікові дані БД"];
+  E1 -> P2 [label="5: id, name,\ntxtName, mtxMessage"];
+  P2 -> D1 [label="6: SQL-запити"];
+  D1 -> P2 [label="7: рядки users,\nguestbook"];
+  P2 -> E1 [label="8: HTML (+ DOM-сценарій)"];
+  E1 -> P3 [label="9: ip"];
+  P3 -> SH [label="10: рядок команди"];
+  SH -> P3 [label="11: вивід"];
+  P3 -> E1 [label="12: HTML"];
+  E2 -> E1 [label="13: посилання /\nміжсайтовий запит", style=dashed];
+}

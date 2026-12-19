@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+app/config/config.inc.php
+report/
+_app_fixed_backup/
+docker_evidence.zip

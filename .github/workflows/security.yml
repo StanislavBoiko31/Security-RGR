@@ -1,0 +1,102 @@
+name: security
+
+# Конвеєр безпеки РГР (підхід ЛР6): SAST, сканування секретів, SCA/SBOM,
+# сканування образів і регресійні тести на ізольованому стенді.
+# Критерій проходження: регресійні тести зелені (job "tests"); решта job —
+# аналітичні: публікують звіти як артефакти складання.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sast:
+    name: SAST + секрети
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Semgrep (реєстрові p/php + власні правила)
+        run: |
+          python -m pip install --quiet semgrep
+          semgrep scan \
+            --config p/php \
+            --config tools/semgrep/rgr_rules.yml \
+            --json --output semgrep.json \
+            app || true
+          echo "Знахідок Semgrep: $(python -c 'import json;print(len(json.load(open("semgrep.json"))["results"]))')"
+
+      - name: gitleaks (сканування секретів)
+        run: |
+          VER=8.30.1
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --no-banner --redact --report-path gitleaks.json || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sast
+          path: |
+            semgrep.json
+            gitleaks.json
+
+  sca:
+    name: SCA + образи
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Складання образу стенда
+        run: docker build -t rgr-dvwa:local -f docker/Dockerfile .
+
+      - name: Встановлення Syft і Trivy (офіційні скрипти)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b "$HOME/.local/bin"
+          curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: SBOM (Syft, CycloneDX)
+        run: syft rgr-dvwa:local -o cyclonedx-json="$GITHUB_WORKSPACE/sbom.cdx.json" || true
+
+      - name: Вразливості образів (Trivy, HIGH/CRITICAL)
+        run: |
+          trivy image --scanners vuln --severity HIGH,CRITICAL --no-progress rgr-dvwa:local || true
+          trivy image --scanners vuln --severity HIGH,CRITICAL --no-progress mariadb:11.4 || true
+          trivy image --scanners vuln --severity HIGH,CRITICAL --no-progress nginx:1.27-alpine || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sca
+          path: sbom.cdx.json
+
+  tests:
+    name: Регресійні тести (стенд)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Підняти ізольований стенд
+        run: docker compose up -d --build
+
+      - name: Очікування та ініціалізація БД
+        run: |
+          python -m pip install --quiet requests
+          for i in $(seq 1 40); do
+            curl -sf http://127.0.0.1:8080/login.php >/dev/null && break
+            sleep 3
+          done
+          python env/reset_db.py
+
+      - name: Регресійні тести (pytest + Playwright)
+        run: |
+          python -m pip install --quiet pytest requests playwright
+          python -m playwright install --with-deps chromium
+          cd tests && PYTHONPATH=. python -m pytest test_regression.py -v
+
+      - name: Зупинення стенда
+        if: always()
+        run: docker compose down -v

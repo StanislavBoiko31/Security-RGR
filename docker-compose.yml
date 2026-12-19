@@ -1,0 +1,51 @@
+# Ізольований стенд РГР (варіант 2, DVWA) на Docker Compose.
+#
+# Ізоляція: вразливий застосунок (dvwa) і СУБД (db) під'єднані ЛИШЕ до
+# внутрішньої мережі backend (internal: true) — без маршруту до зовнішньої
+# мережі. Назовні працює окремий зворотний проксі (gateway, nginx), який
+# стоїть у frontend і backend та віддає DVWA виключно на 127.0.0.1:8080.
+# Отже, сам вразливий код виходу в інтернет не має.
+#
+# УВАГА: DVWA навмисно вразливий. Не змінюйте прив'язку портів на 0.0.0.0.
+services:
+  gateway:
+    image: nginx:1.27-alpine
+    depends_on:
+      - dvwa
+    networks: [frontend, backend]
+    ports:
+      - "127.0.0.1:8080:80"      # єдина точка доступу, лише localhost хоста
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+
+  dvwa:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: rgr-dvwa:local
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend]          # лише внутрішня мережа: без виходу в інтернет
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4          # після першого pull можна закріпити дайджест (див. README)
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpw            # ТЕСТОВИЙ КЛЮЧ — лише для стенда
+      MARIADB_DATABASE: dvwa
+      MARIADB_USER: dvwa
+      MARIADB_PASSWORD: p@ssw0rd               # ТЕСТОВИЙ КЛЮЧ — лише для стенда
+    networks: [backend]          # лише внутрішня мережа: портів назовні немає
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+networks:
+  frontend:                      # зовнішня мережа лише для проксі (публікація порту)
+  backend:
+    internal: true               # dvwa і db — без доступу до зовнішньої мережі

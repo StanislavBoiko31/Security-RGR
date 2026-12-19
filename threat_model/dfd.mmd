@@ -1,0 +1,31 @@
+%% DFD рівня 1 застосунку DVWA (РГР, варіант 2). Нотація шаблону ЛР1.
+flowchart LR
+  user([E1 Браузер користувача]):::ext
+  evil([E2 Сторонній сайт порушника]):::ext
+  subgraph TB1[Межа довіри TB1: вебсервер PHP 127.0.0.1:8080]
+    auth[P1 Автентифікація та сесії]
+    mod[P2 Модулі SQLi, SQLi Blind, XSS]
+    exec[P3 Модуль Command Injection]
+  end
+  subgraph TB2[Межа довіри TB2: сховища]
+    db[(D1 MariaDB: users, guestbook)]
+    sess[(D2 Файли сесій PHP)]
+    cfg[(D3 config.inc.php)]
+  end
+  subgraph TB3[Межа довіри TB3: ОС]
+    sh[[Командна оболонка /bin/sh]]
+  end
+  user -->|HTTP: логін, пароль, cookie PHPSESSID, security| auth
+  auth -->|SQL: перевірка облікових даних| db
+  auth -->|читання/запис стану сесії| sess
+  cfg -->|облікові дані БД| auth
+  user -->|HTTP GET/POST: id, name, txtName, mtxMessage| mod
+  mod -->|SQL-запити| db
+  db -->|рядки users, guestbook| mod
+  mod -->|HTML-сторінка| user
+  user -->|HTTP POST: ip| exec
+  exec -->|рядок команди ping| sh
+  sh -->|вивід команди| exec
+  exec -->|HTML-сторінка| user
+  evil -.->|міжсайтовий запит / посилання з навантаженням| user
+  classDef ext fill:#eee,stroke:#333;
