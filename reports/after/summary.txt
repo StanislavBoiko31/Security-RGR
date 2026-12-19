@@ -1,0 +1,49 @@
+Semgrep: 141 знахідок, помилок розбору: 0
+    30  rgr-php-xss-html-concat
+    23  rgr-php-sqli-mysqli-taint
+    21  weak-crypto
+    13  tainted-exec
+    11  tainted-filename
+    10  md5-loose-equality
+    10  tainted-sql-string
+     9  exec-use
+     6  rgr-php-cmdi-taint
+     2  php-permissive-cors
+     2  eval-use
+     1  phpinfo-use
+     1  openssl-decrypt-validate
+     1  echoed-request
+     1  unlink-use
+У межах аудиту (scope): 4
+  app/dvwa/includes/dvwaPage.inc.php:648  weak-crypto
+  app/vulnerabilities/exec/source/low.php:18  exec-use
+  app/vulnerabilities/exec/source/low.php:22  exec-use
+  app/vulnerabilities/xss_s/source/low.php:17  rgr-php-sqli-mysqli-taint
+gitleaks: 1 знахідок
+  app/vulnerabilities/csrf/help/help.php:54  generic-api-key
+gitleaks (історія git): 1 знахідок
+Тріаж: {'TP*': 96, 'FP': 36, 'ВИКЛ': 4, 'TP': 4, '?': 1}
+SCA: 22 записів
+  SCA-LOCK  NONE   psr/log 3.0.2 (vulnerabilities/api/composer.json): бюлетенів для зафіксованої версії: 0
+  SCA-LOCK  NONE   symfony/deprecation-contracts v3.8.1 (vulnerabilities/api/composer.json): бюлетенів для зафіксованої версії: 0
+  SCA-LOCK  NONE   symfony/finder v7.2.2 (vulnerabilities/api/composer.json): бюлетенів для зафіксованої версії: 0
+  SCA-LOCK  NONE   symfony/polyfill-ctype v1.37.0 (vulnerabilities/api/composer.json): бюлетенів для зафіксованої версії: 0
+  SCA-LOCK  NONE   symfony/yaml v8.1.11 (vulnerabilities/api/composer.json): бюлетенів для зафіксованої версії: 0
+  SCA-LOCK  NONE   zircote/swagger-php 4.11.1 (vulnerabilities/api/composer.json): бюлетенів для зафіксованої версії: 0
+  SCA-02  LOW    docker.io/library/php:8-apache: образ за рухомою міткою без дайджесту — склад змінюється без зміни коду
+  SCA-02  LOW    composer:latest: образ за рухомою міткою без дайджесту — склад змінюється без зміни коду
+  SCA-04  LOW    actions/checkout@v6.0.2 (codeql-analysis.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    github/codeql-action/init@v4.33.0 (codeql-analysis.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    github/codeql-action/autobuild@v4.33.0 (codeql-analysis.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    github/codeql-action/analyze@v4.33.0 (codeql-analysis.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    actions/checkout@v6.0.2 (docker-image.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    docker/setup-qemu-action@v3 (docker-image.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    docker/setup-buildx-action@v3 (docker-image.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    docker/login-action@v3 (docker-image.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    actions/checkout@v6.0.2 (pytest.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    actions/checkout@v6.0.2 (shiftleft-analysis.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    ShiftLeftSecurity/scan-action@v1.3.0 (shiftleft-analysis.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    github/codeql-action/upload-sarif@v4.33.0 (shiftleft-analysis.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-04  LOW    actions/checkout@v6.0.2 (vulnerable.yml): дія CI за рухомою міткою, а не за повним хешем коміту
+  SCA-03  INFO   external/recaptcha: вбудована стороння бібліотека без маніфесту й версії — не видима для SCA-інструментів
+SBOM CycloneDX 1.7: компонентів 25

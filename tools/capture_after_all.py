@@ -94,11 +94,11 @@ def main() -> None:
         except Exception as e:
             print("  В3 форма:", e)
         shot(page, "v3_cmd_injection", "_after")
-        page.goto(f"{BASE}/vulnerabilities/xss_r/?name={XSS4}", wait_until="networkidle"); shot(page, "v4_xss_reflected", "_after")
-        page.goto(f"{BASE}/vulnerabilities/xss_s/", wait_until="networkidle"); shot(page, "v5_xss_stored", "_after")
+        page.goto(f"{BASE}/vulnerabilities/xss_r/?name={XSS4}", wait_until="networkidle"); shot(page, "v4_xss_reflected", "_after", full=True)
+        page.goto(f"{BASE}/vulnerabilities/xss_s/", wait_until="networkidle"); shot(page, "v5_xss_stored", "_after", full=True)
         page.goto(f"{BASE}/vulnerabilities/xss_d/?default={XSS6}", wait_until="networkidle")
         fired = bool(page.query_selector("#xsspoc"))
-        shot(page, "v6_xss_dom", "_after")
+        shot(page, "v6_xss_dom", "_after", full=True)
         b.close()
 
     save_http("v6_xss_dom", "В6. DOM XSS (CWE-79) — /vulnerabilities/xss_d",

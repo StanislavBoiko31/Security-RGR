@@ -1,0 +1,22 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 54,
+  "EndLine": 54,
+  "StartColumn": 2,
+  "EndColumn": 45,
+  "Match": "user-token: 026d0caed93471b507ed460ebddbd096",
+  "Secret": "026d0caed93471b507ed460ebddbd096",
+  "File": "app/vulnerabilities/csrf/help/help.php",
+  "SymlinkFile": "",
+  "Commit": "084ea501728e7c809d3cd33a25d11bf57d88b91e",
+  "Entropy": 3.5192475,
+  "Author": "Бойко Станіслав",
+  "Email": "boiko.ip31@example.invalid",
+  "Date": "2026-12-16T20:07:46Z",
+  "Message": "Стенд РГР: DVWA (коміт 5c41a21) та скрипти ізольованого розгортання на 127.0.0.1",
+  "Tags": [],
+  "Fingerprint": "084ea501728e7c809d3cd33a25d11bf57d88b91e:app/vulnerabilities/csrf/help/help.php:generic-api-key:54"
+ }
+]

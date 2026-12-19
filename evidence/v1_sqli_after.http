@@ -1,0 +1,15 @@
+# В1. SQL-ін'єкція (CWE-89) — /vulnerabilities/sqli
+# Ціль: http://127.0.0.1:8080 (стенд Docker Compose, сервіс dvwa, Apache/www-data). Дані синтетичні.
+
+=== ЗАПИТ ===
+GET /vulnerabilities/sqli/?id=' UNION SELECT user, password FROM users -- -&Submit=Submit
+
+=== ВІДПОВІДЬ СЕРВЕРА (код 200), фрагмент ===
+ss=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li cla
+
+=== ОЗНАКА ЕКСПЛУАТАЦІЇ ===
+У відповіді немає жодного хеша пароля (знайдено 0). Параметр id зведено до цілого й передано підготовленому виразу — UNION не виконується.

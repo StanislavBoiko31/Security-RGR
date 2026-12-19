@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Stanislav\Desktop\7 sem\Security\tests
+plugins: anyio-4.16.0
+collected 8 items
+
+test_regression.py::test_v1_sqli_no_auth_bypass PASSED                   [ 12%]
+test_regression.py::test_v1_sqli_no_union_password_leak PASSED           [ 25%]
+test_regression.py::test_v2_blind_sqli_boolean_oracle_closed PASSED      [ 37%]
+test_regression.py::test_v3_command_injection_no_extra_command PASSED    [ 50%]
+test_regression.py::test_v3_command_injection_legit_ping_still_works PASSED [ 62%]
+test_regression.py::test_v4_reflected_xss_encoded PASSED                 [ 75%]
+test_regression.py::test_v5_stored_xss_encoded PASSED                    [ 87%]
+test_regression.py::test_v6_dom_xss_not_executed PASSED                  [100%]
+
+============================== 8 passed in 6.97s ==============================

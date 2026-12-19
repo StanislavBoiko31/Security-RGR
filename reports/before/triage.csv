@@ -1,100 +1,100 @@
 file,line,rule,severity,verdict,cwe,rationale
 dvwa/includes/dvwaPage.inc.php,626,rgr-php-xss-html-concat,WARNING,TP,CWE-79,"поля гостьової книги виводяться без кодування на рівнях, крім impossible; підтверджено (В5)"
-dvwa/includes/dvwaPage.inc.php,651,weak-crypto,ERROR,TP*,CWE-330,CSRF-токен md5(uniqid()) — передбачуване джерело; поза профілем
-instructions.php,26,tainted-filename,WARNING,FP,—,ім'я файла береться з переліку $docs за перевіреним ключем
+dvwa/includes/dvwaPage.inc.php,651,weak-crypto,ERROR,TP*,CWE-330,CSRF-токен md5(uniqid()) – передбачуване джерело; поза профілем
+instructions.php,26,tainted-filename,WARNING,FP,–,ім'я файла береться з переліку $docs за перевіреним ключем
 login.php,27,weak-crypto,ERROR,TP*,CWE-916,MD5 без солі для паролів (загроза T-09)
-login.php,47,rgr-php-sqli-mysqli-taint,ERROR,FP,—,логін і пароль екрановано mysqli_real_escape_string у лапках
-login.php,48,md5-loose-equality,ERROR,FP,—,"md5-loose-equality: порівняння == кількості рядків, а не хешів"
+login.php,47,rgr-php-sqli-mysqli-taint,ERROR,FP,–,логін і пароль екрановано mysqli_real_escape_string у лапках
+login.php,48,md5-loose-equality,ERROR,FP,–,"md5-loose-equality: порівняння == кількості рядків, а не хешів"
 phpinfo.php,8,phpinfo-use,ERROR,TP*,CWE-200,сторінка розкриває конфігурацію середовища (загроза T-14)
-vulnerabilities/ai/source/high.php,39,rgr-php-xss-html-concat,WARNING,ВИКЛ,—,модуль AI Assistant вимкнено в конфігурації стенда; не тріажувався
-vulnerabilities/ai/source/impossible.php,34,rgr-php-xss-html-concat,WARNING,ВИКЛ,—,модуль AI Assistant вимкнено в конфігурації стенда; не тріажувався
-vulnerabilities/ai/source/low.php,31,rgr-php-xss-html-concat,WARNING,ВИКЛ,—,модуль AI Assistant вимкнено в конфігурації стенда; не тріажувався
-vulnerabilities/ai/source/medium.php,25,rgr-php-xss-html-concat,WARNING,ВИКЛ,—,модуль AI Assistant вимкнено в конфігурації стенда; не тріажувався
-vulnerabilities/api/gen_openapi.php,6,php-permissive-cors,WARNING,TP*,—,модуль API: навмисна вправа поза профілем аудиту
-vulnerabilities/api/public/index.php,11,php-permissive-cors,WARNING,TP*,—,модуль API: навмисна вправа поза профілем аудиту
-vulnerabilities/api/src/HealthController.php,88,exec-use,ERROR,TP*,—,модуль API: навмисна вправа поза профілем аудиту
-vulnerabilities/api/src/HealthController.php,88,tainted-exec,WARNING,TP*,—,модуль API: навмисна вправа поза профілем аудиту
-vulnerabilities/api/src/Token.php,39,openssl-decrypt-validate,WARNING,TP*,—,модуль API: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/index.php,68,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/index.php,69,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/index.php,70,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/index.php,71,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/index.php,72,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/source/low.php,22,tainted-sql-string,ERROR,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/source/low.php,35,tainted-sql-string,ERROR,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/source/low.php,40,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/source/low.php,79,tainted-sql-string,ERROR,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/source/medium.php,21,tainted-sql-string,ERROR,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/source/medium.php,22,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/bac/source/medium.php,28,tainted-sql-string,ERROR,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/source/medium.php,29,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/bac/source/medium.php,33,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/source/medium.php,43,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/source/medium.php,71,tainted-sql-string,ERROR,TP*,—,модуль Broken Access Control: навмисна вправа поза профілем аудиту
-vulnerabilities/bac/source/medium.php,73,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/brute/source/high.php,16,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/brute/source/high.php,20,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/brute/source/high.php,22,md5-loose-equality,ERROR,FP,—,"== порівнює кількість рядків або рядки, що не є хешами користувача"
-vulnerabilities/brute/source/high.php,28,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
-vulnerabilities/brute/source/high.php,29,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
-vulnerabilities/brute/source/impossible.php,16,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/brute/source/impossible.php,67,rgr-php-xss-html-concat,WARNING,FP,—,"модуль Brute Force (профіль автентифікації), рівень impossible: захист реалізовано, знахідка синтаксична"
-vulnerabilities/brute/source/low.php,9,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
+vulnerabilities/ai/source/high.php,39,rgr-php-xss-html-concat,WARNING,ВИКЛ,–,модуль AI Assistant вимкнено в конфігурації стенда; не тріажувався
+vulnerabilities/ai/source/impossible.php,34,rgr-php-xss-html-concat,WARNING,ВИКЛ,–,модуль AI Assistant вимкнено в конфігурації стенда; не тріажувався
+vulnerabilities/ai/source/low.php,31,rgr-php-xss-html-concat,WARNING,ВИКЛ,–,модуль AI Assistant вимкнено в конфігурації стенда; не тріажувався
+vulnerabilities/ai/source/medium.php,25,rgr-php-xss-html-concat,WARNING,ВИКЛ,–,модуль AI Assistant вимкнено в конфігурації стенда; не тріажувався
+vulnerabilities/api/gen_openapi.php,6,php-permissive-cors,WARNING,TP*,–,модуль API: навмисна вправа поза профілем аудиту
+vulnerabilities/api/public/index.php,11,php-permissive-cors,WARNING,TP*,–,модуль API: навмисна вправа поза профілем аудиту
+vulnerabilities/api/src/HealthController.php,88,exec-use,ERROR,TP*,–,модуль API: навмисна вправа поза профілем аудиту
+vulnerabilities/api/src/HealthController.php,88,tainted-exec,WARNING,TP*,–,модуль API: навмисна вправа поза профілем аудиту
+vulnerabilities/api/src/Token.php,39,openssl-decrypt-validate,WARNING,TP*,–,модуль API: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/index.php,68,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/index.php,69,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/index.php,70,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/index.php,71,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/index.php,72,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/source/low.php,22,tainted-sql-string,ERROR,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/source/low.php,35,tainted-sql-string,ERROR,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/source/low.php,40,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/source/low.php,79,tainted-sql-string,ERROR,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/source/medium.php,21,tainted-sql-string,ERROR,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/source/medium.php,22,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/bac/source/medium.php,28,tainted-sql-string,ERROR,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/source/medium.php,29,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/bac/source/medium.php,33,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/source/medium.php,43,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/source/medium.php,71,tainted-sql-string,ERROR,TP*,–,модуль Broken Access Control: навмисна вправа поза профілем аудиту
+vulnerabilities/bac/source/medium.php,73,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/brute/source/high.php,16,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/brute/source/high.php,20,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/brute/source/high.php,22,md5-loose-equality,ERROR,FP,–,"== порівнює кількість рядків або рядки, що не є хешами користувача"
+vulnerabilities/brute/source/high.php,28,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
+vulnerabilities/brute/source/high.php,29,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
+vulnerabilities/brute/source/impossible.php,16,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/brute/source/impossible.php,67,rgr-php-xss-html-concat,WARNING,FP,–,"модуль Brute Force (профіль автентифікації), рівень impossible: захист реалізовано, знахідка синтаксична"
+vulnerabilities/brute/source/low.php,9,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
 vulnerabilities/brute/source/low.php,12,tainted-sql-string,ERROR,TP*,CWE-89,те саме
-vulnerabilities/brute/source/low.php,13,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,логін вклеєно в SQL без екранування — модуль Brute Force
-vulnerabilities/brute/source/low.php,15,md5-loose-equality,ERROR,FP,—,"== порівнює кількість рядків або рядки, що не є хешами користувача"
-vulnerabilities/brute/source/low.php,21,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
-vulnerabilities/brute/source/low.php,22,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
-vulnerabilities/brute/source/medium.php,11,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/brute/source/medium.php,15,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/brute/source/medium.php,17,md5-loose-equality,ERROR,FP,—,"== порівнює кількість рядків або рядки, що не є хешами користувача"
-vulnerabilities/brute/source/medium.php,23,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
-vulnerabilities/brute/source/medium.php,24,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
-vulnerabilities/captcha/source/high.php,27,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/captcha/source/high.php,31,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/captcha/source/impossible.php,14,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/captcha/source/impossible.php,19,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/captcha/source/impossible.php,24,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/captcha/source/impossible.php,46,md5-loose-equality,ERROR,FP,—,"== порівнює кількість рядків або рядки, що не є хешами користувача"
-vulnerabilities/captcha/source/low.php,28,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Insecure CAPTCHA: навмисна вправа поза профілем аудиту
-vulnerabilities/captcha/source/low.php,57,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/captcha/source/low.php,61,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/captcha/source/medium.php,28,rgr-php-xss-html-concat,WARNING,TP*,—,модуль Insecure CAPTCHA: навмисна вправа поза профілем аудиту
-vulnerabilities/captcha/source/medium.php,65,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/captcha/source/medium.php,69,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/cryptography/source/ecb_attack.php,92,md5-loose-equality,ERROR,FP,—,"== порівнює кількість рядків або рядки, що не є хешами користувача"
-vulnerabilities/cryptography/source/ecb_attack.php,92,md5-loose-equality,ERROR,FP,—,"== порівнює кількість рядків або рядки, що не є хешами користувача"
-vulnerabilities/csp/source/jsonp.php,12,echoed-request,ERROR,TP*,—,модуль CSP Bypass: навмисна вправа поза профілем аудиту
-vulnerabilities/csp/source/jsonp.php,12,rgr-php-xss-html-concat,WARNING,TP*,—,модуль CSP Bypass: навмисна вправа поза профілем аудиту
-vulnerabilities/csrf/source/high.php,39,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/csrf/source/high.php,44,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/csrf/source/impossible.php,15,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/csrf/source/impossible.php,29,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/csrf/source/low.php,12,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/csrf/source/low.php,17,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/csrf/source/medium.php,14,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/csrf/source/medium.php,19,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/csrf/test_credentials.php,19,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/csrf/test_credentials.php,22,rgr-php-sqli-mysqli-taint,ERROR,FP,—,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
-vulnerabilities/csrf/test_credentials.php,23,md5-loose-equality,ERROR,FP,—,"== порівнює кількість рядків або рядки, що не є хешами користувача"
-vulnerabilities/exec/source/high.php,26,exec-use,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) — рівень high поза межами
-vulnerabilities/exec/source/high.php,26,tainted-exec,WARNING,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) — рівень high поза межами
-vulnerabilities/exec/source/high.php,26,tainted-exec,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) — рівень high поза межами
-vulnerabilities/exec/source/high.php,26,rgr-php-cmdi-taint,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) — рівень high поза межами
-vulnerabilities/exec/source/high.php,30,exec-use,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) — рівень high поза межами
-vulnerabilities/exec/source/high.php,30,tainted-exec,WARNING,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) — рівень high поза межами
-vulnerabilities/exec/source/high.php,30,tainted-exec,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) — рівень high поза межами
-vulnerabilities/exec/source/high.php,30,rgr-php-cmdi-taint,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) — рівень high поза межами
-vulnerabilities/exec/source/high.php,34,rgr-php-xss-html-concat,WARNING,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) — рівень high поза межами
-vulnerabilities/exec/source/impossible.php,22,exec-use,ERROR,FP,—,ip розбито на 4 октети з перевіркою is_numeric — оболонка не отримує метасимволів
-vulnerabilities/exec/source/impossible.php,22,tainted-exec,WARNING,FP,—,ip розбито на 4 октети з перевіркою is_numeric — оболонка не отримує метасимволів
-vulnerabilities/exec/source/impossible.php,22,tainted-exec,ERROR,FP,—,ip розбито на 4 октети з перевіркою is_numeric — оболонка не отримує метасимволів
-vulnerabilities/exec/source/impossible.php,22,rgr-php-cmdi-taint,ERROR,FP,—,ip розбито на 4 октети з перевіркою is_numeric — оболонка не отримує метасимволів
-vulnerabilities/exec/source/impossible.php,26,exec-use,ERROR,FP,—,ip розбито на 4 октети з перевіркою is_numeric — оболонка не отримує метасимволів
-vulnerabilities/exec/source/impossible.php,26,tainted-exec,WARNING,FP,—,ip розбито на 4 октети з перевіркою is_numeric — оболонка не отримує метасимволів
-vulnerabilities/exec/source/impossible.php,26,tainted-exec,ERROR,FP,—,ip розбито на 4 октети з перевіркою is_numeric — оболонка не отримує метасимволів
-vulnerabilities/exec/source/impossible.php,26,rgr-php-cmdi-taint,ERROR,FP,—,ip розбито на 4 октети з перевіркою is_numeric — оболонка не отримує метасимволів
-vulnerabilities/exec/source/impossible.php,30,rgr-php-xss-html-concat,WARNING,FP,—,ip розбито на 4 октети з перевіркою is_numeric — оболонка не отримує метасимволів
+vulnerabilities/brute/source/low.php,13,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,логін вклеєно в SQL без екранування – модуль Brute Force
+vulnerabilities/brute/source/low.php,15,md5-loose-equality,ERROR,FP,–,"== порівнює кількість рядків або рядки, що не є хешами користувача"
+vulnerabilities/brute/source/low.php,21,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
+vulnerabilities/brute/source/low.php,22,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
+vulnerabilities/brute/source/medium.php,11,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/brute/source/medium.php,15,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/brute/source/medium.php,17,md5-loose-equality,ERROR,FP,–,"== порівнює кількість рядків або рядки, що не є хешами користувача"
+vulnerabilities/brute/source/medium.php,23,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
+vulnerabilities/brute/source/medium.php,24,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Brute Force (профіль автентифікації): навмисна вправа поза профілем аудиту
+vulnerabilities/captcha/source/high.php,27,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/captcha/source/high.php,31,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/captcha/source/impossible.php,14,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/captcha/source/impossible.php,19,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/captcha/source/impossible.php,24,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/captcha/source/impossible.php,46,md5-loose-equality,ERROR,FP,–,"== порівнює кількість рядків або рядки, що не є хешами користувача"
+vulnerabilities/captcha/source/low.php,28,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Insecure CAPTCHA: навмисна вправа поза профілем аудиту
+vulnerabilities/captcha/source/low.php,57,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/captcha/source/low.php,61,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/captcha/source/medium.php,28,rgr-php-xss-html-concat,WARNING,TP*,–,модуль Insecure CAPTCHA: навмисна вправа поза профілем аудиту
+vulnerabilities/captcha/source/medium.php,65,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/captcha/source/medium.php,69,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/cryptography/source/ecb_attack.php,92,md5-loose-equality,ERROR,FP,–,"== порівнює кількість рядків або рядки, що не є хешами користувача"
+vulnerabilities/cryptography/source/ecb_attack.php,92,md5-loose-equality,ERROR,FP,–,"== порівнює кількість рядків або рядки, що не є хешами користувача"
+vulnerabilities/csp/source/jsonp.php,12,echoed-request,ERROR,TP*,–,модуль CSP Bypass: навмисна вправа поза профілем аудиту
+vulnerabilities/csp/source/jsonp.php,12,rgr-php-xss-html-concat,WARNING,TP*,–,модуль CSP Bypass: навмисна вправа поза профілем аудиту
+vulnerabilities/csrf/source/high.php,39,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/csrf/source/high.php,44,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/csrf/source/impossible.php,15,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/csrf/source/impossible.php,29,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/csrf/source/low.php,12,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/csrf/source/low.php,17,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/csrf/source/medium.php,14,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/csrf/source/medium.php,19,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/csrf/test_credentials.php,19,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/csrf/test_credentials.php,22,rgr-php-sqli-mysqli-taint,ERROR,FP,–,значення екрановано mysqli_real_escape_string у лапках або є хешем MD5
+vulnerabilities/csrf/test_credentials.php,23,md5-loose-equality,ERROR,FP,–,"== порівнює кількість рядків або рядки, що не є хешами користувача"
+vulnerabilities/exec/source/high.php,26,exec-use,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) – рівень high поза межами
+vulnerabilities/exec/source/high.php,26,tainted-exec,WARNING,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) – рівень high поза межами
+vulnerabilities/exec/source/high.php,26,tainted-exec,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) – рівень high поза межами
+vulnerabilities/exec/source/high.php,26,rgr-php-cmdi-taint,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) – рівень high поза межами
+vulnerabilities/exec/source/high.php,30,exec-use,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) – рівень high поза межами
+vulnerabilities/exec/source/high.php,30,tainted-exec,WARNING,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) – рівень high поза межами
+vulnerabilities/exec/source/high.php,30,tainted-exec,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) – рівень high поза межами
+vulnerabilities/exec/source/high.php,30,rgr-php-cmdi-taint,ERROR,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) – рівень high поза межами
+vulnerabilities/exec/source/high.php,34,rgr-php-xss-html-concat,WARNING,TP*,CWE-78,перелік заборонених рядків неповний ('|' без пробілу) – рівень high поза межами
+vulnerabilities/exec/source/impossible.php,22,exec-use,ERROR,FP,–,ip розбито на 4 октети з перевіркою is_numeric – оболонка не отримує метасимволів
+vulnerabilities/exec/source/impossible.php,22,tainted-exec,WARNING,FP,–,ip розбито на 4 октети з перевіркою is_numeric – оболонка не отримує метасимволів
+vulnerabilities/exec/source/impossible.php,22,tainted-exec,ERROR,FP,–,ip розбито на 4 октети з перевіркою is_numeric – оболонка не отримує метасимволів
+vulnerabilities/exec/source/impossible.php,22,rgr-php-cmdi-taint,ERROR,FP,–,ip розбито на 4 октети з перевіркою is_numeric – оболонка не отримує метасимволів
+vulnerabilities/exec/source/impossible.php,26,exec-use,ERROR,FP,–,ip розбито на 4 октети з перевіркою is_numeric – оболонка не отримує метасимволів
+vulnerabilities/exec/source/impossible.php,26,tainted-exec,WARNING,FP,–,ip розбито на 4 октети з перевіркою is_numeric – оболонка не отримує метасимволів
+vulnerabilities/exec/source/impossible.php,26,tainted-exec,ERROR,FP,–,ip розбито на 4 октети з перевіркою is_numeric – оболонка не отримує метасимволів
+vulnerabilities/exec/source/impossible.php,26,rgr-php-cmdi-taint,ERROR,FP,–,ip розбито на 4 октети з перевіркою is_numeric – оболонка не отримує метасимволів
+vulnerabilities/exec/source/impossible.php,30,rgr-php-xss-html-concat,WARNING,FP,–,ip розбито на 4 октети з перевіркою is_numeric – оболонка не отримує метасимволів
 vulnerabilities/exec/source/low.php,10,exec-use,ERROR,TP,CWE-78,гілка Windows: ip конкатенується в команду оболонки
 vulnerabilities/exec/source/low.php,10,tainted-exec,WARNING,TP,CWE-78,гілка Windows: ip конкатенується в команду оболонки
 vulnerabilities/exec/source/low.php,10,tainted-exec,ERROR,TP,CWE-78,гілка Windows: ip конкатенується в команду оболонки
@@ -104,59 +104,59 @@ vulnerabilities/exec/source/low.php,14,tainted-exec,WARNING,TP,CWE-78,ip кон�
 vulnerabilities/exec/source/low.php,14,tainted-exec,ERROR,TP,CWE-78,ip конкатенується в команду shell_exec; підтверджено (В3)
 vulnerabilities/exec/source/low.php,14,rgr-php-cmdi-taint,ERROR,TP,CWE-78,ip конкатенується в команду shell_exec; підтверджено (В3)
 vulnerabilities/exec/source/low.php,18,rgr-php-xss-html-concat,WARNING,TP,CWE-79,"вивід команди без кодування; наслідок CWE-78, виправляється разом"
-vulnerabilities/exec/source/medium.php,19,exec-use,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) — рівень medium поза межами
-vulnerabilities/exec/source/medium.php,19,tainted-exec,WARNING,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) — рівень medium поза межами
-vulnerabilities/exec/source/medium.php,19,tainted-exec,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) — рівень medium поза межами
-vulnerabilities/exec/source/medium.php,19,rgr-php-cmdi-taint,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) — рівень medium поза межами
-vulnerabilities/exec/source/medium.php,23,exec-use,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) — рівень medium поза межами
-vulnerabilities/exec/source/medium.php,23,tainted-exec,WARNING,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) — рівень medium поза межами
-vulnerabilities/exec/source/medium.php,23,tainted-exec,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) — рівень medium поза межами
-vulnerabilities/exec/source/medium.php,23,rgr-php-cmdi-taint,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) — рівень medium поза межами
-vulnerabilities/exec/source/medium.php,27,rgr-php-xss-html-concat,WARNING,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) — рівень medium поза межами
-vulnerabilities/fi/source/high.php,7,tainted-filename,WARNING,TP*,—,модуль File Inclusion: навмисна вправа поза профілем аудиту
-vulnerabilities/javascript/index.php,43,md5-loose-equality,ERROR,TP*,CWE-697,нестроге == для токена — можливе жонглювання типами
-vulnerabilities/javascript/index.php,43,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/javascript/index.php,43,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
-vulnerabilities/javascript/index.php,57,md5-loose-equality,ERROR,TP*,CWE-697,нестроге == для токена — можливе жонглювання типами
-vulnerabilities/sqli/source/high.php,20,rgr-php-xss-html-concat,WARNING,TP*,CWE-79,id із сесії виводиться без кодування — рівень high
+vulnerabilities/exec/source/medium.php,19,exec-use,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) – рівень medium поза межами
+vulnerabilities/exec/source/medium.php,19,tainted-exec,WARNING,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) – рівень medium поза межами
+vulnerabilities/exec/source/medium.php,19,tainted-exec,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) – рівень medium поза межами
+vulnerabilities/exec/source/medium.php,19,rgr-php-cmdi-taint,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) – рівень medium поза межами
+vulnerabilities/exec/source/medium.php,23,exec-use,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) – рівень medium поза межами
+vulnerabilities/exec/source/medium.php,23,tainted-exec,WARNING,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) – рівень medium поза межами
+vulnerabilities/exec/source/medium.php,23,tainted-exec,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) – рівень medium поза межами
+vulnerabilities/exec/source/medium.php,23,rgr-php-cmdi-taint,ERROR,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) – рівень medium поза межами
+vulnerabilities/exec/source/medium.php,27,rgr-php-xss-html-concat,WARNING,TP*,CWE-78,перелік заборонених символів неповний (оминається через | ) – рівень medium поза межами
+vulnerabilities/fi/source/high.php,7,tainted-filename,WARNING,TP*,–,модуль File Inclusion: навмисна вправа поза профілем аудиту
+vulnerabilities/javascript/index.php,43,md5-loose-equality,ERROR,TP*,CWE-697,нестроге == для токена – можливе жонглювання типами
+vulnerabilities/javascript/index.php,43,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/javascript/index.php,43,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
+vulnerabilities/javascript/index.php,57,md5-loose-equality,ERROR,TP*,CWE-697,нестроге == для токена – можливе жонглювання типами
+vulnerabilities/sqli/source/high.php,20,rgr-php-xss-html-concat,WARNING,TP*,CWE-79,id із сесії виводиться без кодування – рівень high
 vulnerabilities/sqli/source/low.php,10,tainted-sql-string,ERROR,TP,CWE-89,id вклеєно в SQL у лапках без параметризації; підтверджено (В1)
 vulnerabilities/sqli/source/low.php,11,rgr-php-sqli-mysqli-taint,ERROR,TP,CWE-89,стік того самого запиту; підтверджено (В1)
-vulnerabilities/sqli/source/low.php,20,rgr-php-xss-html-concat,WARNING,TP,CWE-79,id відображається у <pre> без кодування — додатковий відображений XSS
+vulnerabilities/sqli/source/low.php,20,rgr-php-xss-html-concat,WARNING,TP,CWE-79,id відображається у <pre> без кодування – додатковий відображений XSS
 vulnerabilities/sqli/source/low.php,31,tainted-sql-string,ERROR,TP,CWE-89,"гілка SQLITE з тим самим дефектом; неактивна в конфігурації, виправляється разом"
 vulnerabilities/sqli/source/low.php,34,rgr-php-sqli-mysqli-taint,ERROR,TP,CWE-89,стік гілки SQLITE; див. рядок 31
 vulnerabilities/sqli/source/low.php,47,rgr-php-xss-html-concat,WARNING,TP,CWE-79,те саме для гілки SQLITE
-vulnerabilities/sqli/source/medium.php,12,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,real_escape_string у числовому контексті без лапок не захищає — рівень medium
-vulnerabilities/sqli/source/medium.php,21,rgr-php-xss-html-concat,WARNING,TP*,CWE-89,real_escape_string у числовому контексті без лапок не захищає — рівень medium
-vulnerabilities/sqli/source/medium.php,30,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,real_escape_string у числовому контексті без лапок не захищає — рівень medium
-vulnerabilities/sqli/source/medium.php,43,rgr-php-xss-html-concat,WARNING,TP*,CWE-89,real_escape_string у числовому контексті без лапок не захищає — рівень medium
-vulnerabilities/sqli_blind/source/high.php,11,tainted-sql-string,ERROR,TP*,CWE-89,id із cookie вклеєно в SQL — рівень high
-vulnerabilities/sqli_blind/source/high.php,13,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,id із cookie вклеєно в SQL — рівень high
-vulnerabilities/sqli_blind/source/high.php,33,tainted-sql-string,ERROR,TP*,CWE-89,id із cookie вклеєно в SQL — рівень high
-vulnerabilities/sqli_blind/source/high.php,35,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,id із cookie вклеєно в SQL — рівень high
+vulnerabilities/sqli/source/medium.php,12,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,real_escape_string у числовому контексті без лапок не захищає – рівень medium
+vulnerabilities/sqli/source/medium.php,21,rgr-php-xss-html-concat,WARNING,TP*,CWE-89,real_escape_string у числовому контексті без лапок не захищає – рівень medium
+vulnerabilities/sqli/source/medium.php,30,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,real_escape_string у числовому контексті без лапок не захищає – рівень medium
+vulnerabilities/sqli/source/medium.php,43,rgr-php-xss-html-concat,WARNING,TP*,CWE-89,real_escape_string у числовому контексті без лапок не захищає – рівень medium
+vulnerabilities/sqli_blind/source/high.php,11,tainted-sql-string,ERROR,TP*,CWE-89,id із cookie вклеєно в SQL – рівень high
+vulnerabilities/sqli_blind/source/high.php,13,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,id із cookie вклеєно в SQL – рівень high
+vulnerabilities/sqli_blind/source/high.php,33,tainted-sql-string,ERROR,TP*,CWE-89,id із cookie вклеєно в SQL – рівень high
+vulnerabilities/sqli_blind/source/high.php,35,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,id із cookie вклеєно в SQL – рівень high
 vulnerabilities/sqli_blind/source/low.php,11,tainted-sql-string,ERROR,TP,CWE-89,id вклеєно в SQL; булевий оракул 200/404; підтверджено (В2)
 vulnerabilities/sqli_blind/source/low.php,13,rgr-php-sqli-mysqli-taint,ERROR,TP,CWE-89,id вклеєно в SQL; булевий оракул 200/404; підтверджено (В2)
 vulnerabilities/sqli_blind/source/low.php,32,tainted-sql-string,ERROR,TP,CWE-89,id вклеєно в SQL; булевий оракул 200/404; підтверджено (В2)
 vulnerabilities/sqli_blind/source/low.php,34,rgr-php-sqli-mysqli-taint,ERROR,TP,CWE-89,id вклеєно в SQL; булевий оракул 200/404; підтверджено (В2)
-vulnerabilities/sqli_blind/source/medium.php,15,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,числовий контекст без лапок — рівень medium
-vulnerabilities/sqli_blind/source/medium.php,34,tainted-sql-string,ERROR,TP*,CWE-89,числовий контекст без лапок — рівень medium
-vulnerabilities/sqli_blind/source/medium.php,36,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,числовий контекст без лапок — рівень medium
-vulnerabilities/upload/source/impossible.php,54,unlink-use,WARNING,FP,—,"unlink тимчасового файла, створеного сервером"
-vulnerabilities/view_help.php,20,eval-use,ERROR,TP*,CWE-22,id/locale у шляху до eval-файла; експлуатація потребує запису файла — не підтверджено
-vulnerabilities/view_help.php,20,tainted-filename,WARNING,TP*,CWE-22,id/locale у шляху до eval-файла; експлуатація потребує запису файла — не підтверджено
-vulnerabilities/view_help.php,22,eval-use,ERROR,TP*,CWE-22,id/locale у шляху до eval-файла; експлуатація потребує запису файла — не підтверджено
-vulnerabilities/view_help.php,22,tainted-filename,WARNING,TP*,CWE-22,id/locale у шляху до eval-файла; експлуатація потребує запису файла — не підтверджено
-vulnerabilities/view_source.php,66,tainted-filename,WARNING,TP,CWE-22,id і security вклеєно в шлях; підтверджено читання config.inc.php з паролем БД
-vulnerabilities/view_source.php,70,tainted-filename,WARNING,TP,CWE-22,id і security вклеєно в шлях; підтверджено читання config.inc.php з паролем БД
-vulnerabilities/view_source.php,71,tainted-filename,WARNING,TP,CWE-22,id і security вклеєно в шлях; підтверджено читання config.inc.php з паролем БД
+vulnerabilities/sqli_blind/source/medium.php,15,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,числовий контекст без лапок – рівень medium
+vulnerabilities/sqli_blind/source/medium.php,34,tainted-sql-string,ERROR,TP*,CWE-89,числовий контекст без лапок – рівень medium
+vulnerabilities/sqli_blind/source/medium.php,36,rgr-php-sqli-mysqli-taint,ERROR,TP*,CWE-89,числовий контекст без лапок – рівень medium
+vulnerabilities/upload/source/impossible.php,54,unlink-use,WARNING,FP,–,"unlink тимчасового файла, створеного сервером"
+vulnerabilities/view_help.php,20,eval-use,ERROR,TP*,CWE-22,id/locale у шляху до eval-файла; експлуатація потребує запису файла – не підтверджено
+vulnerabilities/view_help.php,20,tainted-filename,WARNING,TP*,CWE-22,id/locale у шляху до eval-файла; експлуатація потребує запису файла – не підтверджено
+vulnerabilities/view_help.php,22,eval-use,ERROR,TP*,CWE-22,id/locale у шляху до eval-файла; експлуатація потребує запису файла – не підтверджено
+vulnerabilities/view_help.php,22,tainted-filename,WARNING,TP*,CWE-22,id/locale у шляху до eval-файла; експлуатація потребує запису файла – не підтверджено
+vulnerabilities/view_source.php,66,tainted-filename,WARNING,TP,CWE-22,"id/security формують шлях до файла без нормалізації; дефект реальний, не експлуатувався (поза профілем)"
+vulnerabilities/view_source.php,70,tainted-filename,WARNING,TP,CWE-22,"id/security формують шлях до файла без нормалізації; дефект реальний, не експлуатувався (поза профілем)"
+vulnerabilities/view_source.php,71,tainted-filename,WARNING,TP,CWE-22,"id/security формують шлях до файла без нормалізації; дефект реальний, не експлуатувався (поза профілем)"
 vulnerabilities/view_source_all.php,14,tainted-filename,WARNING,TP*,CWE-22,обхід каталогів обмежено суфіксом /source/<рівень>.php; вплив низький
 vulnerabilities/view_source_all.php,18,tainted-filename,WARNING,TP*,CWE-22,обхід каталогів обмежено суфіксом /source/<рівень>.php; вплив низький
 vulnerabilities/view_source_all.php,22,tainted-filename,WARNING,TP*,CWE-22,обхід каталогів обмежено суфіксом /source/<рівень>.php; вплив низький
 vulnerabilities/view_source_all.php,26,tainted-filename,WARNING,TP*,CWE-22,обхід каталогів обмежено суфіксом /source/<рівень>.php; вплив низький
-vulnerabilities/weak_id/source/high.php,10,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів — слабка функція (загроза T-09); поза профілем
+vulnerabilities/weak_id/source/high.php,10,weak-crypto,ERROR,TP*,CWE-916,MD5 для паролів або токенів – слабка функція (загроза T-09); поза профілем
 vulnerabilities/xss_d/index.php,53,rgr-js-dom-xss-document-write-location,WARNING,TP,CWE-79,document.write зі значенням з location.href; підтверджено (В6)
 vulnerabilities/xss_r/source/high.php,11,rgr-php-xss-html-concat,WARNING,TP*,CWE-79,регулярний вираз лише для <script>; оминається <img onerror>
 vulnerabilities/xss_r/source/low.php,8,rgr-php-xss-html-concat,WARNING,TP,CWE-79,name виводиться без кодування; підтверджено (В4)
 vulnerabilities/xss_r/source/medium.php,11,rgr-php-xss-html-concat,WARNING,TP*,CWE-79,фільтр str_replace('<script>') оминається зміною регістру
-vulnerabilities/xss_s/source/high.php,19,rgr-php-sqli-mysqli-taint,ERROR,FP,—,аналогічно low.php
-vulnerabilities/xss_s/source/low.php,17,rgr-php-sqli-mysqli-taint,ERROR,FP,—,обидва поля пропущено через mysqli_real_escape_string і вставлено в лапки; ін'єкцію SQL не відтворено
-vulnerabilities/xss_s/source/medium.php,19,rgr-php-sqli-mysqli-taint,ERROR,FP,—,аналогічно low.php: екранування в контексті рядкового літерала
+vulnerabilities/xss_s/source/high.php,19,rgr-php-sqli-mysqli-taint,ERROR,FP,–,аналогічно low.php
+vulnerabilities/xss_s/source/low.php,17,rgr-php-sqli-mysqli-taint,ERROR,FP,–,обидва поля пропущено через mysqli_real_escape_string і вставлено в лапки; ін'єкцію SQL не відтворено
+vulnerabilities/xss_s/source/medium.php,19,rgr-php-sqli-mysqli-taint,ERROR,FP,–,аналогічно low.php: екранування в контексті рядкового літерала

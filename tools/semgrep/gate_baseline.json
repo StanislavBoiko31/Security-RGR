@@ -1,0 +1,15 @@
+{
+  "comment": "Базова лінія quality gate: протріажовані хибнопозитивні знахідки ERROR у файлах профілю (див. звіт, табл. 2.2, Г.1 і підрозділ 4.7). Нова знахідка ERROR, якої тут немає, блокує складання.",
+  "allow": [
+    {
+      "rule": "rgr-php-sqli-mysqli-taint",
+      "path": "vulnerabilities/xss_s/source/low.php",
+      "reason": "FP: обидва поля пропущено через mysqli_real_escape_string і вставлено в лапки; дефект маршруту — збережений XSS на виводі, а не SQLi"
+    },
+    {
+      "rule": "exec-use",
+      "path": "vulnerabilities/exec/source/low.php",
+      "reason": "FP після виправлення: правило реагує на сам виклик shell_exec; вхід перевірено FILTER_VALIDATE_IP і передано через escapeshellarg (taint-правило rgr-php-cmdi-taint не спрацьовує)"
+    }
+  ]
+}

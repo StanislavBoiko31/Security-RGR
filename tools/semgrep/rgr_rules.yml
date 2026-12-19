@@ -1,5 +1,5 @@
 # Власні правила Semgrep для РГР (варіант 2, профіль «ін'єкції та XSS»).
-# Taint-аналіз: джерело — суперглобальні масиви PHP, стік — інтерпретатор.
+# Taint-аналіз: джерело – суперглобальні масиви PHP, стік – інтерпретатор.
 rules:
   - id: rgr-php-sqli-mysqli-taint
     mode: taint
@@ -73,7 +73,7 @@ rules:
   - id: rgr-js-dom-xss-document-write-location
     languages: [regex]
     severity: WARNING
-    message: document.write зі значенням із document.location — DOM XSS (CWE-79).
+    message: document.write зі значенням із document.location – DOM XSS (CWE-79).
     metadata: {cwe: "CWE-79", owasp: "A03:2021"}
     paths: {include: ["*.php", "*.js", "*.html"]}
     pattern-regex: document\.write\([^;]*\blang\b[^;]*\)

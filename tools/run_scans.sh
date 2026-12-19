@@ -16,17 +16,17 @@ semgrep scan --metrics=off --disable-version-check --config "$TOOLS/semgrep-rule
 # 3. SCA: SBOM (CycloneDX) і зіставлення з базою PHP-бюлетенів
 SYFT_CHECK_FOR_APP_UPDATE=false "$TOOLS/syft" scan dir:app -o cyclonedx-json="$OUT/sbom.cdx.json" -q 2>/dev/null || true
 python3 -I tools/sca_check.py app "$TOOLS/security-advisories" > "$OUT/sca.json"
-python3 -I tools/triage.py "$OUT/semgrep.json" > "$OUT/triage.csv"
+python3 -I tools/triage.py "$OUT/semgrep.json" "$STAGE" > "$OUT/triage.csv"
 # 4. Сканування образів стенда (Trivy), якщо встановлено й образи зібрано
 if command -v trivy >/dev/null 2>&1; then
   TOUT="$ROOT/reports/trivy"; mkdir -p "$TOUT"
   for img in rgr-dvwa:local mariadb:11.4 nginx:1.27-alpine; do
     name="$(echo "$img" | tr '/:' '__')"
-    trivy image --scanners vuln --severity HIGH,CRITICAL --format table "$img" \
-      > "$TOUT/$name.txt" 2>/dev/null || true
+    trivy image --scanners vuln --severity HIGH,CRITICAL --no-progress --format json \
+      --output "$TOUT/$name.json" "$img" 2>/dev/null || true
   done
-  trivy image --scanners vuln --severity HIGH,CRITICAL --format json rgr-dvwa:local \
-    > "$TOUT/rgr-dvwa_local.json" 2>/dev/null || true
-  echo "Trivy: звіти по образах збережено у reports/trivy/"
+  python3 -I tools/trivy_summary.py "$TOUT" >/dev/null && echo "Trivy: JSON-звіти та summary.md у reports/trivy/"
+else
+  echo "Trivy не встановлено: запустіть bash tools/run_trivy.sh (Trivy в образі aquasec/trivy:0.77.0)"
 fi
 python3 -I tools/summarize.py "$OUT" | tee "$OUT/summary.txt"

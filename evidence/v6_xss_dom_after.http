@@ -1,0 +1,11 @@
+# В6. DOM XSS (CWE-79) — /vulnerabilities/xss_d
+# Ціль: http://127.0.0.1:8080 (стенд Docker Compose, сервіс dvwa, Apache/www-data). Дані синтетичні.
+
+=== ЗАПИТ ===
+GET /vulnerabilities/xss_d/?default=<img src=x onerror="document.body.insertAdjacentHTML('afterbegin','<h1 id=xsspoc>XSS6 FIRED</h1>')">
+
+=== ВІДПОВІДЬ СЕРВЕРА (код 200), фрагмент ===
+Параметр default не входить до переліку дозволених мов, тому відкидається; <option> будуються через createElement/textContent, не через document.write.
+
+=== ОЗНАКА ЕКСПЛУАТАЦІЇ ===
+Банер #xsspoc не з'явився (onerror не спрацював: False).

@@ -1,0 +1,13 @@
+# В2. Сліпа SQL-ін'єкція (CWE-89) — /vulnerabilities/sqli_blind
+# Ціль: http://127.0.0.1:8080 (стенд Docker Compose, сервіс dvwa, Apache/www-data). Дані синтетичні.
+
+=== ЗАПИТ ===
+GET /vulnerabilities/sqli_blind/?id=1' AND 1=1 -- -&Submit=Submit
+GET /vulnerabilities/sqli_blind/?id=1' AND 1=2 -- -&Submit=Submit
+
+=== ВІДПОВІДЬ СЕРВЕРА (код 200), фрагмент ===
+Умова 1=1: exists=True
+Умова 1=2: exists=True
+
+=== ОЗНАКА ЕКСПЛУАТАЦІЇ ===
+Відповіді для істинної та хибної умов однакові — булевий оракул закрито, різниці для вилучення даних немає.

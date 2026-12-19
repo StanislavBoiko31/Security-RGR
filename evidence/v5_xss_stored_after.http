@@ -1,0 +1,12 @@
+# В5. Збережений XSS (CWE-79) — /vulnerabilities/xss_s
+# Ціль: http://127.0.0.1:8080 (стенд Docker Compose, сервіс dvwa, Apache/www-data). Дані синтетичні.
+
+=== ЗАПИТ ===
+POST /vulnerabilities/xss_s/ (mtxMessage=<script>document.body.insertAdjacentHTML('afterbegin','<h1 id=xsspoc>XSS5 FIRED</h1>')</script>), далі GET /vulnerabilities/xss_s/
+
+=== ВІДПОВІДЬ СЕРВЕРА (код 200), фрагмент ===
+<div id="guestbook_comments">Name: regr5<br />Message: regr5&lt;script&gt;alert(5)&lt;/script&gt;<br /></div>
+<div id="guestbook_comments">Name: after5<br />Message: &lt;script&gt;document.body.insertAdjacentHTML(&#039;afterbegin&#039;,&#039;&lt;h1 id=xsspoc&gt;XSS5 FIRED&lt;/h1&gt;&#039;)&lt;/script&gt;<br /></d
+
+=== ОЗНАКА ЕКСПЛУАТАЦІЇ ===
+Збереженого активного тега <script> у виводі немає (True); dvwaGuestbook кодує вивід завжди.

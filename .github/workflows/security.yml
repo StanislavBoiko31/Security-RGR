@@ -2,41 +2,76 @@ name: security
 
 # Конвеєр безпеки РГР (підхід ЛР6): SAST, сканування секретів, SCA/SBOM,
 # сканування образів і регресійні тести на ізольованому стенді.
-# Критерій проходження: регресійні тести зелені (job "tests"); решта job —
-# аналітичні: публікують звіти як артефакти складання.
+#
+# Критерії проходження (quality gate) — складання падає, якщо:
+#   1) у файлах профілю аудиту є знахідка Semgrep рівня ERROR, якої немає
+#      в базовій лінії протріажованих FP (tools/gate.py, tools/semgrep/gate_baseline.json);
+#   2) хоч один регресійний тест на поточному коді червоний (job "tests");
+#   3) регресійні тести НЕ ловлять вразливий стан before: job "tests-before"
+#      збирає стенд із коду тегу before і вимагає рівно 7 failed / 1 passed.
+# Сканування секретів і образів (gitleaks, Syft, Trivy) — аналітичні стадії:
+# публікують звіти як артефакти, тріаж — у звіті (підрозділ 2.3).
+#
+# Запускається лише на гілках: тег before навмисно містить вразливий код,
+# тому прогони, що колись стартували на ньому, очікувано червоні.
 
 on:
   push:
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  SEMGREP_VERSION: "1.86.0"
+  SEMGREP_RULES_COMMIT: "bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3"
+  GITLEAKS_VERSION: "8.30.1"
+  SYFT_VERSION: "v1.58.0"
+  TRIVY_VERSION: "v0.77.0"
+
 jobs:
   sast:
-    name: SAST + секрети
+    name: SAST + quality gate + секрети
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Semgrep (реєстрові p/php + власні правила)
+      # Semgrep 1.86.0 має колеса залежностей до Python 3.13 включно
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Semgrep (реєстрові правила semgrep-rules@bcee624 + власні правила)
+        env:
+          SEMGREP_SEND_METRICS: "off"
         run: |
-          python -m pip install --quiet semgrep
-          semgrep scan \
-            --config p/php \
+          # setuptools<81: залежність opentelemetry у Semgrep 1.86.0 імпортує pkg_resources
+          python -m pip install --quiet "semgrep==${SEMGREP_VERSION}" "setuptools<81"
+          semgrep --version
+          git clone --quiet --filter=blob:none https://github.com/semgrep/semgrep-rules /tmp/semgrep-rules
+          git -C /tmp/semgrep-rules checkout --quiet "${SEMGREP_RULES_COMMIT}"
+          semgrep scan --metrics=off --disable-version-check \
+            --config /tmp/semgrep-rules/php \
             --config tools/semgrep/rgr_rules.yml \
             --json --output semgrep.json \
             app || true
           echo "Знахідок Semgrep: $(python -c 'import json;print(len(json.load(open("semgrep.json"))["results"]))')"
 
+      - name: Quality gate (ERROR у файлах профілю поза базовою лінією FP)
+        run: python tools/gate.py semgrep.json tools/semgrep/gate_baseline.json
+
       - name: gitleaks (сканування секретів)
+        if: always()
         run: |
-          VER=8.30.1
-          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
           /tmp/gitleaks detect --source . --no-banner --redact --report-path gitleaks.json || true
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: sast
           path: |
@@ -44,37 +79,46 @@ jobs:
             gitleaks.json
 
   sca:
-    name: SCA + образи
+    name: SCA + образи (Syft, Trivy)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Складання образу стенда
-        run: docker build -t rgr-dvwa:local -f docker/Dockerfile .
-
-      - name: Встановлення Syft і Trivy (офіційні скрипти)
+      - name: Складання образу стенда та завантаження базових образів
         run: |
-          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b "$HOME/.local/bin"
-          curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b "$HOME/.local/bin"
+          docker build -t rgr-dvwa:local -f docker/Dockerfile .
+          docker pull mariadb:11.4
+          docker pull nginx:1.27-alpine
+
+      - name: Встановлення Syft і Trivy (фіксовані версії)
+        run: |
+          curl -sSfL "https://raw.githubusercontent.com/anchore/syft/${SYFT_VERSION}/install.sh" | sh -s -- -b "$HOME/.local/bin" "${SYFT_VERSION}"
+          curl -sSfL "https://raw.githubusercontent.com/aquasecurity/trivy/${TRIVY_VERSION}/contrib/install.sh" | sh -s -- -b "$HOME/.local/bin" "${TRIVY_VERSION}"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: SBOM (Syft, CycloneDX)
         run: syft rgr-dvwa:local -o cyclonedx-json="$GITHUB_WORKSPACE/sbom.cdx.json" || true
 
-      - name: Вразливості образів (Trivy, HIGH/CRITICAL)
+      - name: Вразливості образів (Trivy, HIGH/CRITICAL, JSON у reports/trivy/)
         run: |
-          trivy image --scanners vuln --severity HIGH,CRITICAL --no-progress rgr-dvwa:local || true
-          trivy image --scanners vuln --severity HIGH,CRITICAL --no-progress mariadb:11.4 || true
-          trivy image --scanners vuln --severity HIGH,CRITICAL --no-progress nginx:1.27-alpine || true
+          mkdir -p reports/trivy
+          for img in rgr-dvwa:local mariadb:11.4 nginx:1.27-alpine; do
+            name="$(echo "$img" | tr '/:' '__')"
+            trivy image --scanners vuln --severity HIGH,CRITICAL --no-progress \
+              --format json --output "reports/trivy/${name}.json" "$img" || true
+          done
+          python -I tools/trivy_summary.py reports/trivy | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: sca
-          path: sbom.cdx.json
+          path: |
+            sbom.cdx.json
+            reports/trivy/
 
   tests:
-    name: Регресійні тести (стенд)
+    name: Регресійні тести (поточний код, мають бути зелені)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -96,6 +140,57 @@ jobs:
           python -m pip install --quiet pytest requests playwright
           python -m playwright install --with-deps chromium
           cd tests && PYTHONPATH=. python -m pytest test_regression.py -v
+
+      - name: Зупинення стенда
+        if: always()
+        run: docker compose down -v
+
+  tests-before:
+    name: Тести ловлять вразливий стан before (очікувано 7 failed / 1 passed)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Підставити вразливий код із тегу before (тести й стенд — поточні)
+        run: |
+          git fetch --tags --quiet
+          git checkout before -- app
+          echo "app/ взято з коміту $(git rev-parse 'before^{commit}')"
+
+      - name: Підняти ізольований стенд (вразливий код)
+        run: docker compose up -d --build
+
+      - name: Очікування та ініціалізація БД
+        run: |
+          python -m pip install --quiet requests
+          for i in $(seq 1 40); do
+            curl -sf http://127.0.0.1:8080/login.php >/dev/null && break
+            sleep 3
+          done
+          python env/reset_db.py
+
+      - name: Регресійні тести на вразливому коді
+        run: |
+          python -m pip install --quiet pytest requests playwright
+          python -m playwright install --with-deps chromium
+          cd tests && PYTHONPATH=. python -m pytest test_regression.py -v --junitxml=../before.xml || true
+
+      - name: Перевірка очікуваного результату (7 failed, 1 passed)
+        run: |
+          python - <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          root = ET.parse("before.xml").getroot()
+          suite = root if root.tag == "testsuite" else root.find("testsuite")
+          total = int(suite.get("tests")); failed = int(suite.get("failures")) + int(suite.get("errors"))
+          skipped = int(suite.get("skipped", 0)); passed = total - failed - skipped
+          print(f"before: {failed} failed, {passed} passed, {skipped} skipped")
+          if (failed, passed) != (7, 1):
+              print("::error::Очікувалося 7 failed / 1 passed: тести мають ловити кожну з вразливостей before")
+              sys.exit(1)
+          print("Очікуваний результат: регресійні тести ловлять усі вразливості стану before")
+          PY
 
       - name: Зупинення стенда
         if: always()

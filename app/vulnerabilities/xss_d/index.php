@@ -48,16 +48,26 @@ $page[ 'body' ] = <<<EOF
 		<form name="XSS" method="GET">
 			<select name="default">
 				<script>
-					if (document.location.href.indexOf("default=") >= 0) {
-						var lang = document.location.href.substring(document.location.href.indexOf("default=")+8);
-						document.write("<option value='" + lang + "'>" + $decodeURI(lang) + "</option>");
-						document.write("<option value='' disabled='disabled'>----</option>");
+					// БЕЗПЕЧНО (CWE-79): значення default звіряється з переліком
+					// дозволених мов, а елементи <option> будуються безпечними DOM API
+					// (document.createElement + textContent), а не document.write із
+					// недовіреним рядком. Довільне навантаження з URL відкидається.
+					var allowed = ["English", "French", "Spanish", "German"];
+					var sel = document.currentScript.parentNode;
+					var params = new URLSearchParams(document.location.search);
+					var chosen = params.get("default");
+					function addOption(value, disabled) {
+						var o = document.createElement("option");
+						o.textContent = value;
+						o.value = value;
+						if (disabled) { o.disabled = true; }
+						sel.appendChild(o);
 					}
-					    
-					document.write("<option value='English'>English</option>");
-					document.write("<option value='French'>French</option>");
-					document.write("<option value='Spanish'>Spanish</option>");
-					document.write("<option value='German'>German</option>");
+					if (chosen !== null && allowed.indexOf(chosen) >= 0) {
+						addOption(chosen, false);
+						addOption("----", true);
+					}
+					allowed.forEach(function (l) { addOption(l, false); });
 				</script>
 			</select>
 			<input type="submit" value="Select" />

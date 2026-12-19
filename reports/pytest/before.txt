@@ -13,4 +13,4 @@ test_regression.py::test_v4_reflected_xss_encoded FAILED                 [ 75%]
 test_regression.py::test_v5_stored_xss_encoded FAILED                    [ 87%]
 test_regression.py::test_v6_dom_xss_not_executed FAILED                  [100%]
 
-========================= 7 failed, 1 passed in 8.89s =========================
+========================= 7 failed, 1 passed in 9.32s =========================
